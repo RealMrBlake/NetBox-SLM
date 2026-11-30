@@ -306,22 +306,6 @@ class SoftwareLicense(NetBoxModel, ExpirationNotificationModel):
         null=True,
         blank=True,
     )
-    installed_device = models.ForeignKey(
-        to="dcim.Device",
-        verbose_name=_("installed on (device)"),
-        on_delete=models.SET_NULL,
-        null=True,
-        blank=True,
-        related_name="installed_software_licenses",
-    )
-    installed_virtualmachine = models.ForeignKey(
-        to="virtualization.VirtualMachine",
-        verbose_name=_("installed on (virtual machine)"),
-        on_delete=models.SET_NULL,
-        null=True,
-        blank=True,
-        related_name="installed_software_licenses",
-    )
     tenant_group = models.ForeignKey(
         to="tenancy.TenantGroup",
         verbose_name=_("tenant group"),
@@ -359,10 +343,6 @@ class SoftwareLicense(NetBoxModel, ExpirationNotificationModel):
         if self.tenant_group and self.tenant and self.tenant.group_id != self.tenant_group_id:
             raise ValidationError(
                 {"tenant": _("The selected tenant does not belong to the selected tenant group.")}
-            )
-        if self.installed_device_id and self.installed_virtualmachine_id:
-            raise ValidationError(
-                {"installed_virtualmachine": _("Select either a device or a virtual machine, not both.")}
             )
         if bool(self.renewal_interval) != bool(self.renewal_interval_unit):
             raise ValidationError(

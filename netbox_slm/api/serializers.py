@@ -50,8 +50,6 @@ class SoftwareLicenseSerializer(NetBoxModelSerializer):
             "software_product",
             "version",
             "installation",
-            "installed_device",
-            "installed_virtualmachine",
             "tenant_group",
             "tenant",
             "tags",

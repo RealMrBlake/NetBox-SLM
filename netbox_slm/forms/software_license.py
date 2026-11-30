@@ -4,7 +4,6 @@ from django.forms import CharField, DateField, ChoiceField, IntegerField, NullBo
 from django.urls import reverse_lazy
 from django.utils.translation import gettext_lazy as _
 
-from dcim.models import Device
 from netbox.forms import NetBoxModelForm, NetBoxModelFilterSetForm, NetBoxModelImportForm, NetBoxModelBulkEditForm
 from netbox_slm.models import (
     SoftwareProduct,
@@ -26,7 +25,6 @@ from utilities.forms.fields import (
 )
 from utilities.forms.rendering import FieldSet
 from utilities.forms.widgets import APISelect, DatePicker
-from virtualization.models import VirtualMachine
 
 
 class SoftwareLicenseForm(NetBoxModelForm):
@@ -38,8 +36,6 @@ class SoftwareLicenseForm(NetBoxModelForm):
             "software_product",
             "version",
             "installation",
-            "installed_device",
-            "installed_virtualmachine",
             name=_("Software License"),
         ),
         FieldSet("tenant_group", "tenant", name=_("Tenancy")),
@@ -97,18 +93,6 @@ class SoftwareLicenseForm(NetBoxModelForm):
         ),
         query_params=dict(software_product="$software_product"),
     )
-    installed_device = DynamicModelChoiceField(
-        queryset=Device.objects.all(),
-        required=False,
-        label=_("Installed on (device)"),
-        help_text=_("Device the licensed software runs on, e.g. for operating system licenses."),
-    )
-    installed_virtualmachine = DynamicModelChoiceField(
-        queryset=VirtualMachine.objects.all(),
-        required=False,
-        label=_("Installed on (virtual machine)"),
-        help_text=_("Virtual machine the licensed software runs on, e.g. for operating system licenses."),
-    )
     tenant_group = DynamicModelChoiceField(
         queryset=TenantGroup.objects.all(),
         required=False,
@@ -148,8 +132,6 @@ class SoftwareLicenseForm(NetBoxModelForm):
             "email_notifications",
             "version",
             "installation",
-            "installed_device",
-            "installed_virtualmachine",
             "tenant_group",
             "tenant",
             "tags",
@@ -176,8 +158,6 @@ class SoftwareLicenseFilterForm(NetBoxModelFilterSetForm):
             "software_product_id",
             "version_id",
             "installation_id",
-            "installed_device_id",
-            "installed_virtualmachine_id",
             "tenant_group_id",
             "tenant_id",
         ),
@@ -212,16 +192,6 @@ class SoftwareLicenseFilterForm(NetBoxModelFilterSetForm):
         queryset=SoftwareProductInstallation.objects.all(),
         required=False,
         label=_("Installation"),
-    )
-    installed_device_id = DynamicModelMultipleChoiceField(
-        queryset=Device.objects.all(),
-        required=False,
-        label=_("Installed on (device)"),
-    )
-    installed_virtualmachine_id = DynamicModelMultipleChoiceField(
-        queryset=VirtualMachine.objects.all(),
-        required=False,
-        label=_("Installed on (virtual machine)"),
     )
     tenant_group_id = DynamicModelMultipleChoiceField(
         queryset=TenantGroup.objects.all(),
@@ -266,8 +236,6 @@ class SoftwareLicenseBulkImportForm(NetBoxModelImportForm):
             "email_notifications",
             "version",
             "installation",
-            "installed_device",
-            "installed_virtualmachine",
             "tenant_group",
             "tenant",
             "tags",
@@ -299,8 +267,6 @@ class SoftwareLicenseBulkEditForm(NetBoxModelBulkEditForm):
             "software_product",
             "version",
             "installation",
-            "installed_device",
-            "installed_virtualmachine",
             "tenant_group",
             "tenant",
         ),
@@ -322,8 +288,6 @@ class SoftwareLicenseBulkEditForm(NetBoxModelBulkEditForm):
         "custom_notification_interval_unit",
         "version",
         "installation",
-        "installed_device",
-        "installed_virtualmachine",
         "tenant_group",
         "tenant",
     )
@@ -368,18 +332,6 @@ class SoftwareLicenseBulkEditForm(NetBoxModelBulkEditForm):
             attrs={"data-url": reverse_lazy("plugins-api:netbox_slm-api:softwareproductinstallation-list")}
         ),
         query_params=dict(software_product="$software_product"),
-    )
-    installed_device = DynamicModelChoiceField(
-        queryset=Device.objects.all(),
-        required=False,
-        label=_("Installed on (device)"),
-        help_text=_("Device the licensed software runs on, e.g. for operating system licenses."),
-    )
-    installed_virtualmachine = DynamicModelChoiceField(
-        queryset=VirtualMachine.objects.all(),
-        required=False,
-        label=_("Installed on (virtual machine)"),
-        help_text=_("Virtual machine the licensed software runs on, e.g. for operating system licenses."),
     )
     tenant_group = DynamicModelChoiceField(
         queryset=TenantGroup.objects.all(),
