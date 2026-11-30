@@ -4,6 +4,8 @@ from django.db import migrations, models
 
 class Migration(migrations.Migration):
     dependencies = [
+        ("dcim", "0001_initial"),
+        ("virtualization", "0001_initial"),
         ("netbox_slm", "0017_shorten_email_permission_codenames"),
     ]
 
