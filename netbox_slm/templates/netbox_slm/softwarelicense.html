@@ -42,6 +42,15 @@
                     <td>{{ object.installation|linkify }}</td>
                 </tr>
                 <tr>
+                    <th scope="row">{% trans "Installed on" %}</th>
+                    <td>
+                        {% if object.installed_device %}{{ object.installed_device|linkify }}{% endif %}
+                        {% if object.installed_device and object.installed_virtualmachine %}<br />{% endif %}
+                        {% if object.installed_virtualmachine %}{{ object.installed_virtualmachine|linkify }}{% endif %}
+                        {% if not object.installed_device and not object.installed_virtualmachine %}{{ ""|placeholder }}{% endif %}
+                    </td>
+                </tr>
+                <tr>
                     <th scope="row">{% trans "Tenant Group" %}</th>
                     <td>{{ object.tenant_group|linkify }}</td>
                 </tr>

@@ -151,6 +151,8 @@ class SoftwareLicenseTable(NetBoxTable):
     software_product = tables.Column(accessor="software_product", verbose_name=_("Software Product"), linkify=True)
     version = tables.Column(accessor="version", linkify=True)
     installation = tables.Column(accessor="installation", linkify=True)
+    installed_device = tables.Column(verbose_name=_("Installed on (device)"), linkify=True)
+    installed_virtualmachine = tables.Column(verbose_name=_("Installed on (virtual machine)"), linkify=True)
     tenant_group = tables.Column(accessor="tenant_group", verbose_name=_("Tenant Group"), linkify=True)
     tenant = tables.Column(accessor="tenant", linkify=True)
     provider_portal_url = tables.Column(verbose_name=_("Provider Portal"), linkify=True)
@@ -175,6 +177,8 @@ class SoftwareLicenseTable(NetBoxTable):
             "software_product",
             "version",
             "installation",
+            "installed_device",
+            "installed_virtualmachine",
             "tenant_group",
             "tenant",
             "support",
@@ -191,6 +195,8 @@ class SoftwareLicenseTable(NetBoxTable):
             "manufacturer",
             "software_product",
             "installation",
+            "installed_device",
+            "installed_virtualmachine",
             "tenant_group",
             "tenant",
             "expiration_date",

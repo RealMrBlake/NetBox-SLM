@@ -141,6 +141,15 @@ class ModelTestCase(SlmBaseTestCase):
         with self.assertRaisesMessage(ValidationError, "must be specified together"):
             license.full_clean()
 
+    def test_software_license_installed_on_device_or_vm(self):
+        license = SoftwareLicense(
+            name="os license", software_product=self.software_product, installed_virtualmachine=self.vm
+        )
+        license.full_clean()
+        license.installed_device = self.device
+        with self.assertRaisesMessage(ValidationError, "not both"):
+            license.full_clean()
+
     def test_lifetime_license_rejects_expiration(self):
         license = SoftwareLicense(
             name="invalid lifetime license",

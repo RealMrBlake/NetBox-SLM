@@ -129,6 +129,10 @@ class SoftwareLicenseFilterSet(NetBoxModelFilterSet):
     )
     version_id = ModelMultipleChoiceFilter(queryset=SoftwareProductVersion.objects.all())
     installation_id = ModelMultipleChoiceFilter(queryset=SoftwareProductInstallation.objects.all())
+    installed_device_id = ModelMultipleChoiceFilter(queryset=Device.objects.all(), label=_("Installed on (device)"))
+    installed_virtualmachine_id = ModelMultipleChoiceFilter(
+        queryset=VirtualMachine.objects.all(), label=_("Installed on (virtual machine)")
+    )
     tenant_group_id = ModelMultipleChoiceFilter(queryset=TenantGroup.objects.all(), label=_("Tenant Group"))
     tenant_id = ModelMultipleChoiceFilter(queryset=Tenant.objects.all(), label=_("Tenant"))
 
@@ -148,6 +152,8 @@ class SoftwareLicenseFilterSet(NetBoxModelFilterSet):
             | Q(installation__device__name__icontains=value)
             | Q(installation__virtualmachine__name__icontains=value)
             | Q(installation__cluster__name__icontains=value)
+            | Q(installed_device__name__icontains=value)
+            | Q(installed_virtualmachine__name__icontains=value)
             | Q(tenant_group__name__icontains=value)
             | Q(tenant__name__icontains=value)
             | Q(comments__icontains=value)

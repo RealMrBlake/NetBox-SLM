@@ -561,3 +561,27 @@ msgstr "Die Datei enthält einen privaten Schlüssel. Bitte nur das Zertifikat o
 
 msgid "The file is not a valid PEM or DER encoded X.509 certificate."
 msgstr "Die Datei ist kein gültiges PEM- oder DER-kodiertes X.509-Zertifikat."
+
+msgid "installed on (device)"
+msgstr "installiert auf (Gerät)"
+
+msgid "installed on (virtual machine)"
+msgstr "installiert auf (virtuelle Maschine)"
+
+msgid "Installed on (device)"
+msgstr "Installiert auf (Gerät)"
+
+msgid "Installed on (virtual machine)"
+msgstr "Installiert auf (VM)"
+
+msgid "Installed on"
+msgstr "Installiert auf"
+
+msgid "Device the licensed software runs on, e.g. for operating system licenses."
+msgstr "Gerät, auf dem die lizenzierte Software läuft, z. B. bei Betriebssystem-Lizenzen."
+
+msgid "Virtual machine the licensed software runs on, e.g. for operating system licenses."
+msgstr "Virtuelle Maschine, auf der die lizenzierte Software läuft, z. B. bei Betriebssystem-Lizenzen."
+
+msgid "Select either a device or a virtual machine, not both."
+msgstr "Bitte entweder ein Gerät oder eine virtuelle Maschine auswählen, nicht beides."
