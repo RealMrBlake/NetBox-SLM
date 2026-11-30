@@ -11,6 +11,7 @@ from django.utils import timezone
 from django.utils.translation import gettext, override
 from extras.models import Notification, Subscription
 
+from virtualization.models import VirtualMachine
 from netbox_slm.forms import SoftwareLicenseForm, SoftwareProductInstallationForm
 from netbox_slm.jobs import CertificateExpirationNotificationJob, LicenseExpirationNotificationJob
 from netbox_slm.models import (
@@ -93,6 +94,14 @@ class ModelTestCase(SlmBaseTestCase):
         )
         self.assertFalse(multiple_destinations_form.is_valid())
         self.assertIn("Select exactly one platform destination", str(multiple_destinations_form.non_field_errors()))
+
+    def test_installation_form_drops_cluster_of_selected_vm(self):
+        vm = VirtualMachine.objects.create(name="clustered VM", cluster=self.cluster)
+        form = SoftwareProductInstallationForm(
+            data={"software_product": self.software_product.pk, "virtualmachine": vm.pk, "cluster": self.cluster.pk}
+        )
+        self.assertTrue(form.is_valid(), form.errors)
+        self.assertIsNone(form.cleaned_data["cluster"])
 
     def test_software_license_stored_location_txt(self):
         self.assertEqual("Link", self.software_license.stored_location_txt)

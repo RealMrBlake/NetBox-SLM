@@ -29,6 +29,7 @@ class SoftwareProductInstallationForm(NetBoxModelForm):
     device = DynamicModelChoiceField(
         queryset=Device.objects.all(),
         required=False,
+        label=_("Device"),
         help_text=_("Select either a device, a virtual machine, or a cluster."),
     )
     virtualmachine = DynamicModelChoiceField(
@@ -80,6 +81,12 @@ class SoftwareProductInstallationForm(NetBoxModelForm):
 
     def clean(self):
         super().clean()
+        virtualmachine = self.cleaned_data.get("virtualmachine")
+        cluster = self.cleaned_data.get("cluster")
+        if virtualmachine and cluster and virtualmachine.cluster_id == cluster.pk:
+            # The VM already implies its cluster; keep only the more specific destination.
+            self.cleaned_data["cluster"] = None
+            self.instance.cluster = None
         destinations = [
             self.cleaned_data.get("device"),
             self.cleaned_data.get("virtualmachine"),
