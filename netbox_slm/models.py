@@ -148,7 +148,11 @@ class SoftwareProductInstallation(NetBoxModel):
         to="netbox_slm.SoftwareProduct", verbose_name=_("software product"), on_delete=models.PROTECT
     )
     version = models.ForeignKey(
-        to="netbox_slm.SoftwareProductVersion", verbose_name=_("version"), on_delete=models.PROTECT
+        to="netbox_slm.SoftwareProductVersion",
+        verbose_name=_("version"),
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
     )
 
     objects = RestrictedQuerySet.as_manager()

@@ -49,7 +49,7 @@ class SoftwareProductInstallationForm(NetBoxModelForm):
     )
     version = DynamicModelChoiceField(
         queryset=SoftwareProductVersion.objects.all(),
-        required=True,
+        required=False,
         widget=APISelect(attrs={"data-url": reverse_lazy("plugins-api:netbox_slm-api:softwareproductversion-list")}),
         query_params=dict(software_product="$software_product"),
     )
@@ -67,8 +67,10 @@ class SoftwareProductInstallationForm(NetBoxModelForm):
         )
 
     def clean_version(self):
-        version = self.cleaned_data["version"]
-        software_product = self.cleaned_data["software_product"]
+        version = self.cleaned_data.get("version")
+        software_product = self.cleaned_data.get("software_product")
+        if version is None or software_product is None:
+            return version
         if version not in software_product.softwareproductversion_set.all():
             raise ValidationError(
                 _("Version '%(version)s' does not belong to %(product)s. Select a compatible version.")
